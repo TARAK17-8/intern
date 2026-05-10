@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# TechBridge Interns — Internship Portal
 
-## Getting Started
+A simple internship application portal built with Next.js, Tailwind CSS, MongoDB Atlas, and Mongoose.
 
-First, run the development server:
+## Tech Stack
+
+- **Frontend:** Next.js, Tailwind CSS
+- **Backend:** Next.js API Routes
+- **Database:** MongoDB Atlas, Mongoose
+
+## Pages
+
+| Page | Route | Description |
+|------|-------|-------------|
+| Home | `/` | Hero, about, categories, featured internships |
+| Internships | `/internships` | List of all internship programs |
+| Internship Details | `/internships/[id]` | Detailed info about a specific internship |
+| Apply | `/apply` | Application form for students |
+| About | `/about` | About the organization and contact info |
+
+## Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18 or higher)
+- [npm](https://www.npmjs.com/)
+- A [MongoDB Atlas](https://www.mongodb.com/atlas) account (free tier works)
+
+## How to Run
+
+### 1. Navigate to the project folder
+
+```bash
+cd intern-site
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Set up MongoDB Atlas
+
+1. Go to [MongoDB Atlas](https://www.mongodb.com/atlas) and create a free cluster
+2. Create a database user with a username and password
+3. Whitelist your IP address (or allow access from anywhere: `0.0.0.0/0`)
+4. Get your connection string from **Connect > Drivers**
+
+### 4. Configure environment variables
+
+Open the `.env.local` file in the project root and replace the placeholder with your actual MongoDB Atlas connection string:
+
+```
+MONGODB_URI=mongodb+srv://youruser:yourpassword@cluster0.xxxxx.mongodb.net/internship-portal?retryWrites=true&w=majority
+```
+
+### 5. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 6. Open in browser
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Go to [http://localhost:3000](http://localhost:3000)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+intern-site/
+├── app/
+│   ├── api/apply/route.js      # API route for form submissions
+│   ├── about/page.js           # About page
+│   ├── apply/page.js           # Application form page
+│   ├── internships/
+│   │   ├── page.js             # Internships listing page
+│   │   └── [id]/page.js        # Internship details page
+│   ├── globals.css             # Global styles
+│   ├── layout.js               # Root layout (navbar + footer)
+│   └── page.js                 # Home page
+├── components/
+│   ├── Navbar.js               # Navigation bar
+│   └── Footer.js               # Footer
+├── lib/
+│   ├── db.js                   # MongoDB connection utility
+│   ├── internships.js          # Internship data
+│   └── models/
+│       └── Application.js      # Mongoose schema for applications
+├── .env.local                  # MongoDB connection string (not committed)
+├── package.json
+└── README.md
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Available Internships
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Web Development (8 Weeks)
+- Python Developer (6 Weeks)
+- Data Science (10 Weeks)
+- AI/ML (10 Weeks)
+- UI/UX Design (6 Weeks)
+- Cyber Security (8 Weeks)
